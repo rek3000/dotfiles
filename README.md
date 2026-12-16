@@ -25,36 +25,46 @@ Black, gray and one red accent (`#EB3131`), dot-matrix details, rounded "island"
 | Spotify | Spicetify Sleek, `Nothing` color scheme |
 | Discord | Sunbird (Discord Phoenix) `Nothing` theme |
 
-### Install
+### Install on a fresh Plasma 6 system
 
 ```bash
-sudo pacman -S darkly-qt6-git kwin-effect-rounded-corners starship btop fastfetch
-./install.sh --dry-run   # preview
-./install.sh             # existing files are kept as *.bak
+git clone https://github.com/rek3000/dotfiles && cd dotfiles
+./install.sh --dry-run   # preview every step
+./install.sh             # run it from inside a Plasma session, then log out and back in
 ```
 
-Then:
+Steps (run one with `--only <step>`):
 
-1. Install the Nothing global theme from System Settings, then Global Theme, then Get New.
-2. Install Colloid icons: `git clone https://github.com/vinceliuice/Colloid-icon-theme && ./install.sh -t grey`.
-3. Install the Doto font into `~/.local/share/fonts`.
-4. Panel layout: copy `kde/config/plasma-org.kde.plasma.desktop-appletsrc` to `~/.config/` while logged out, or rebuild it with the scripts in `kde/panel/`.
-5. Spotify: `spicetify config current_theme Sleek color_scheme Nothing && spicetify apply`.
-6. Sunbird: the theme is copied to `discord-phoenix/sunbird/themes/`. Enable it in Sunbird settings.
-7. Log out and back in.
+| Step | What it does |
+|---|---|
+| `packages` | pacman/AUR: Darkly, rounded-corners effect, Geist, Iosevka Nerd, starship, ghostty, btop, fastfetch |
+| `assets` | copies the vendored Nothing global theme, Plasma style, window decoration, colors, wallpaper, Panel Colorizer, Doto font, launcher icon; installs Colloid-Grey-Dark icons |
+| `kde` | sets only the keys this rice owns (fonts, accent, Darkly, effects, KRunner, notifications, lock screen) |
+| `layout` | rebuilds the top bar and dock with `kde/panel/layout.js` (replaces existing panels; `--skip-layout` to keep yours) |
+| `shell` | symlinks zsh, starship, fastfetch, ghostty, btop configs (old files kept as `*.bak`) |
+| `apps` | Spicetify Sleek `Nothing` scheme and the Sunbird theme, if those apps exist |
 
-### Changing the panel from a script
+Panels are built by a Plasma desktop script instead of copying `plasma-org.kde.plasma.desktop-appletsrc`,
+because that file stores per-machine widget IDs and screen numbers.
+
+### Tweaking the Plasma style
+
+The rounded highlights, popups, active pill and text fields are generated:
 
 ```bash
-qdbus6 org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell.evaluateScript "$(cat kde/panel/launcher-and-clock.js)"
+python3 kde/plasma-style/gen-viewitem.py kde/assets/desktoptheme/Nothing/widgets/viewitem.svgz 8
+python3 kde/plasma-style/gen-dialog.py   kde/assets/desktoptheme/Nothing/dialogs/background.svgz 10
+python3 kde/plasma-style/gen-tabbar.py   kde/assets/desktoptheme/Nothing/widgets/tabbar.svgz 8
+python3 kde/plasma-style/gen-lineedit.py kde/assets/desktoptheme/Nothing/widgets/lineedit.svgz 8
+./install.sh --only assets && systemctl --user restart plasma-plasmashell
 ```
 
-`kde/panel/panel-colorizer.json` is the Panel Colorizer `globalSettings` value for the islands.
+`kde/snapshot/` holds raw config files from the original machine for reference; the installer does not use them.
 
 ## Layout
 
 ```
-kde/        Plasma configs, color scheme, launcher icon, panel scripts
+kde/        assets (vendored themes), panel layout, style generators, darklyrc, snapshot
 terminal/   ghostty, kitty, alacritty, btop
 shell/      zsh, starship, fastfetch, neofetch
 apps/       spicetify, sunbird themes
@@ -76,3 +86,9 @@ DWM with systray, fullgaps and autostart patches. Terminal: alacritty. OS: Artix
 ![dwm rice](images/rice3.png)
 
 I don't know the author of the wallpaper, so contact me for crediting. Thanks!
+
+## Credits
+
+- Nothing global theme, Plasma style and decoration: jomada (GPL-3.0 / LGPL), modified here
+- Panel Colorizer: luisbocanegra (GPL-3.0)
+- Doto font: Google Fonts (OFL)
