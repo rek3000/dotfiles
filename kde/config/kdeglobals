@@ -1,0 +1,156 @@
+[$Version]
+update_info=filepicker.upd:filepicker-remove-old-previews-entry
+
+[ColorEffects:Disabled]
+ChangeSelectionColor=
+Color=56,56,56
+ColorAmount=0
+ColorEffect=0
+ContrastAmount=0.65
+ContrastEffect=1
+Enable=
+IntensityAmount=0.1
+IntensityEffect=0
+
+[ColorEffects:Inactive]
+ChangeSelectionColor=false
+Color=112,111,110
+ColorAmount=-0.9500000000000001
+ColorEffect=0
+ContrastAmount=0.1
+ContrastEffect=0
+Enable=true
+IntensityAmount=0
+IntensityEffect=0
+
+[Colors:Button]
+BackgroundAlternate=27,27,29
+BackgroundNormal=50,50,54
+DecorationFocus=39,39,42
+DecorationHover=235,49,49
+ForegroundActive=61,174,233
+ForegroundInactive=242,243,243
+ForegroundLink=41,128,185
+ForegroundNegative=67,205,189
+ForegroundNeutral=95,125,205
+ForegroundNormal=254,254,254
+ForegroundPositive=156,83,198
+ForegroundVisited=127,140,141
+
+[Colors:Complementary]
+BackgroundAlternate=27,27,29
+BackgroundNormal=27,27,29
+DecorationFocus=39,39,47
+DecorationHover=235,49,49
+
+[Colors:Selection]
+BackgroundAlternate=255,25,25
+BackgroundNormal=235,49,49
+DecorationFocus=39,39,42
+DecorationHover=235,49,49
+ForegroundActive=252,252,252
+ForegroundInactive=252,253,253
+ForegroundLink=253,188,75
+ForegroundNegative=67,205,189
+ForegroundNeutral=95,125,205
+ForegroundNormal=254,254,254
+ForegroundPositive=156,83,198
+ForegroundVisited=189,195,199
+
+[Colors:Tooltip]
+BackgroundAlternate=39,39,42
+BackgroundNormal=39,39,42
+DecorationFocus=39,39,42
+DecorationHover=235,49,49
+ForegroundActive=61,174,233
+ForegroundInactive=242,243,243
+ForegroundLink=41,128,185
+ForegroundNegative=67,205,189
+ForegroundNeutral=95,125,205
+ForegroundNormal=252,253,253
+ForegroundPositive=156,83,198
+ForegroundVisited=127,140,141
+
+[Colors:View]
+BackgroundAlternate=27,27,29
+BackgroundNormal=27,27,29
+DecorationFocus=39,39,42
+DecorationHover=235,49,49
+ForegroundActive=61,174,233
+ForegroundInactive=242,243,243
+ForegroundLink=31,140,236
+ForegroundNegative=67,205,189
+ForegroundNeutral=95,125,205
+ForegroundNormal=254,254,254
+ForegroundPositive=156,83,198
+ForegroundVisited=127,140,141
+
+[Colors:Window]
+BackgroundAlternate=27,27,29
+BackgroundNormal=27,27,29
+DecorationFocus=39,39,42
+DecorationHover=235,49,49
+ForegroundActive=61,174,233
+ForegroundInactive=242,243,243
+ForegroundLink=41,128,185
+ForegroundNegative=67,205,189
+ForegroundNeutral=95,125,205
+ForegroundNormal=252,253,253
+ForegroundPositive=156,83,198
+ForegroundVisited=127,140,141
+
+[General]
+AccentColor=235,49,49
+ColorSchemeHash=404c9c568102723de6d5694e4902840a6a5076c6
+LastUsedCustomAccentColor=184,117,220
+TerminalApplication=/usr/bin/ghostty --gtk-single-instance=true
+TerminalService=com.mitchellh.ghostty.desktop
+XftAntialias=true
+XftHintStyle=hintslight
+XftSubPixel=none
+accentColorFromWallpaper=false
+fixed=Iosevka Nerd Font,11,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+font=Geist,11,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+menuFont=Geist,11,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+smallestReadableFont=Geist,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+toolBarFont=Geist,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+
+[Icons]
+Theme=Colloid-Grey-Dark
+
+[KDE]
+AnimationDurationFactor=0.75
+DefaultDarkLookAndFeel=REK
+LookAndFeelPackage=Nothing
+contrast=4
+frameContrast=0.2
+widgetStyle=Darkly
+
+[KFileDialog Settings]
+Allow Expansion=false
+Automatically select filename extension=true
+Breadcrumb Navigation=false
+Decoration position=0
+Show Full Path=false
+Show Inline Previews=true
+Show Preview=false
+Show Speedbar=true
+Show hidden files=true
+Sort by=Date
+Sort directories first=true
+Sort hidden files last=false
+Sort reversed=false
+Speedbar Width=168
+View Style=DetailTree
+
+[KShortcutsDialog Settings]
+Dialog Size=601,480
+
+[WM]
+activeBackground=27,27,29
+activeBlend=27,27,29
+activeFont=Geist,11,-1,5,500,0,0,0,0,0,0,0,0,0,0,1
+activeForeground=237,240,242
+inactiveBackground=27,27,29
+inactiveBlend=27,27,29
+inactiveForeground=181,182,182

@@ -1,0 +1,38 @@
+# Nothing-style prompt: gray and one red accent
+add_newline = true
+format = "$directory$git_branch$git_status$python$nodejs$rust$cmd_duration$line_break$character"
+
+[directory]
+style = "bold #e6e6e6"
+truncation_length = 3
+truncate_to_repo = true
+
+[git_branch]
+symbol = " "
+style = "#8a8a8f"
+format = "[$symbol$branch]($style) "
+
+[git_status]
+style = "#eb3131"
+format = "[$all_status$ahead_behind]($style) "
+
+[python]
+style = "#8a8a8f"
+format = "[py $version]($style) "
+
+[nodejs]
+style = "#8a8a8f"
+format = "[node $version]($style) "
+
+[rust]
+style = "#8a8a8f"
+format = "[rs $version]($style) "
+
+[cmd_duration]
+min_time = 2000
+style = "#5c5c62"
+format = "[$duration]($style) "
+
+[character]
+success_symbol = "[●](#e6e6e6)"
+error_symbol = "[●](#eb3131)"

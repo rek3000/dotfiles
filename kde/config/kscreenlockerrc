@@ -1,0 +1,11 @@
+[Daemon]
+Autolock=false
+Timeout=0
+
+[Greeter]
+WallpaperPlugin=org.kde.image
+
+[Greeter][Wallpaper][org.kde.image][General]
+FillMode=0
+Image=file:///home/rek/.local/share/wallpapers/Nothing1/contents/images/5521x2487.png
+PreviewImage=file:///home/rek/.local/share/wallpapers/Nothing1/contents/images/5521x2487.png

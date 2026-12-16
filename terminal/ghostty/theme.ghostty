@@ -1,0 +1,7 @@
+theme = Vesper
+background = #1b1b1d
+window-padding-x = 12
+window-padding-y = 10
+window-padding-balance = true
+background-opacity = 0.9
+background-blur = true

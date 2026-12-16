@@ -1,0 +1,11 @@
+[Style]
+CornerRadius=10
+DolphinSidebarOpacity=92
+MenuItemDrawStrongFocus=true
+MenuOpacity=90
+ScrollBarAddLineButtons=0
+ScrollBarSubLineButtons=0
+SidePanelDrawFrame=false
+TabDrawHighlight=true
+TransparentDolphinView=true
+WidgetDrawShadow=false

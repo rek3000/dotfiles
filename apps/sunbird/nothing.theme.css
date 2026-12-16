@@ -1,0 +1,60 @@
+/**
+ * @name Nothing
+ * @description Black, gray and one red accent. Matches the Nothing KDE rice.
+ * @author rek
+ * @version 1.0.0
+ */
+
+:root, .theme-dark, .theme-midnight, .theme-darker {
+  /* surfaces */
+  --background-base-lowest: #0f0f10;
+  --background-base-lower: #141416;
+  --background-base-low: #1b1b1d;
+  --background-surface-high: #222225;
+  --background-surface-higher: #2a2a2e;
+  --background-surface-highest: #2f2f33;
+  --chat-input-container-background: #222225;
+  --background-primary: #1b1b1d;
+  --background-secondary: #141416;
+  --background-tertiary: #0f0f10;
+  --background-floating: #141416;
+  --background-modifier-hover: #ffffff0d;
+  --background-modifier-selected: #ffffff14;
+
+  /* borders */
+  --border-subtle: #2a2a2e;
+  --border-normal: #3a3a3f;
+
+  /* text */
+  --text-strong: #ffffff;
+  --text-default: #e6e6e6;
+  --text-normal: #e6e6e6;
+  --text-subtle: #b0b0b5;
+  --text-muted: #8a8a8f;
+  --text-brand: #eb3131;
+  --text-link: #eb3131;
+  --header-primary: #ffffff;
+  --header-secondary: #8a8a8f;
+
+  /* icons and controls */
+  --interactive-icon-default: #b0b0b5;
+  --interactive-normal: #b0b0b5;
+  --interactive-hover: #e6e6e6;
+  --interactive-active: #ffffff;
+  --interactive-muted: #5c5c62;
+
+  /* the one accent */
+  --brand-500: #eb3131;
+  --brand-560: #d42a2a;
+  --brand-600: #bf2525;
+  --button-filled-brand-background: #eb3131;
+  --button-filled-brand-text: #ffffff;
+  --mention-foreground: #eb3131;
+  --mention-background: #eb313126;
+
+  /* status: keep red for danger, gray-green for ok */
+  --text-feedback-critical: #eb3131;
+  --status-danger: #eb3131;
+  --text-feedback-positive: #9fb39f;
+  --status-positive: #9fb39f;
+}

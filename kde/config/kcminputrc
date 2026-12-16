@@ -1,0 +1,34 @@
+[Libinput][1118][64][X6 Mouse2 Mouse]
+PointerAcceleration=0.000
+PointerAccelerationProfile=1
+
+[Libinput][1118][64][X6 Mouse3 Mouse]
+PointerAccelerationProfile=1
+
+[Libinput][1739][32382][PNP0C50:0e 06CB:7E7E Mouse]
+Enabled=true
+PointerAcceleration=-0.200
+PointerAccelerationProfile=1
+
+[Libinput][1739][32382][PNP0C50:0e 06CB:7E7E Touchpad]
+DisableEventsOnExternalMouse=false
+DisableWhileTyping=false
+Enabled=true
+PointerAcceleration=0.200
+TapToClick=true
+
+[Libinput][7511][64096][Beken 2.4G Wireless Device]
+PointerAcceleration=-0.200
+PointerAccelerationProfile=1
+
+[Libinput][7511][64097][Beken USB Gaming Mouse]
+PointerAcceleration=-0.200
+PointerAccelerationProfile=1
+
+[Libinput][9011][26214][ydotoold virtual device]
+PointerAccelerationProfile=1
+
+[Mouse]
+X11LibInputXAccelProfileFlat=true
+cursorSize=36
+cursorTheme=Hackneyed

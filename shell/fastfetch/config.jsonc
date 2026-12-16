@@ -1,0 +1,17 @@
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+  "logo": { "type": "small", "color": { "1": "#eb3131", "2": "#8a8a8f" }, "padding": { "right": 3 } },
+  "display": { "separator": "  ", "color": { "keys": "#8a8a8f", "title": "#e6e6e6" } },
+  "modules": [
+    "title",
+    { "type": "custom", "format": "\u001b[38;2;235;49;49m● ● ●\u001b[0m" },
+    { "type": "os", "key": "os  " },
+    { "type": "kernel", "key": "ker " },
+    { "type": "wm", "key": "wm  " },
+    { "type": "shell", "key": "sh  " },
+    { "type": "terminal", "key": "term" },
+    { "type": "cpu", "key": "cpu ", "format": "{name}" },
+    { "type": "memory", "key": "mem " },
+    { "type": "uptime", "key": "up  " }
+  ]
+}
