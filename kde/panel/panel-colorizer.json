@@ -631,7 +631,7 @@
             "opacity": 1,
             "shadow": true
         },
-        "floatingDialogs": false,
+        "floatingDialogs": true,
         "floatingDialogsAllowOverride": false
     }
 }
