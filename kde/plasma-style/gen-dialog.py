@@ -55,9 +55,11 @@ frame("mask-", 0, 60, "#ffffff", None)
 ox, oy = 0, 120
 T = S + R  # corner tile size of the shadow
 off = R / T  # part of the tile hidden under the frame
-stops = (f'<stop offset="0" stop-color="#000" stop-opacity="0.45"/>'
-         f'<stop offset="{off:.3f}" stop-color="#000" stop-opacity="0.45"/>'
-         f'<stop offset="{off + (1-off)*0.45:.3f}" stop-color="#000" stop-opacity="0.18"/>'
+# nothing under the frame (it would show through the transparent rounded corners as dark dots)
+stops = (f'<stop offset="0" stop-color="#000" stop-opacity="0"/>'
+         f'<stop offset="{off-0.001:.3f}" stop-color="#000" stop-opacity="0"/>'
+         f'<stop offset="{off:.3f}" stop-color="#000" stop-opacity="0.22"/>'
+         f'<stop offset="{off + (1-off)*0.45:.3f}" stop-color="#000" stop-opacity="0.08"/>'
          f'<stop offset="1" stop-color="#000" stop-opacity="0"/>')
 for gid, (x1, y1, x2, y2) in {"sh-t": (0, 1, 0, 0), "sh-b": (0, 0, 0, 1), "sh-l": (1, 0, 0, 0), "sh-r": (0, 0, 1, 0)}.items():
     defs.append(f'<linearGradient id="{gid}" x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}">{stops}</linearGradient>')
@@ -67,8 +69,10 @@ for name, (x, y) in cx.items():
     # radial fade from the rounded frame edge (at distance R from the tile's inner corner) outwards
     off = R / T
     defs.append(f'<radialGradient id="{rid}" gradientUnits="userSpaceOnUse" cx="{x}" cy="{y}" r="{T}">'
-                f'<stop offset="{off:.3f}" stop-color="#000" stop-opacity="0.45"/>'
-                f'<stop offset="{off + (1-off)*0.45:.3f}" stop-color="#000" stop-opacity="0.18"/>'
+                f'<stop offset="0" stop-color="#000" stop-opacity="0"/>'
+                f'<stop offset="{off-0.001:.3f}" stop-color="#000" stop-opacity="0"/>'
+                f'<stop offset="{off:.3f}" stop-color="#000" stop-opacity="0.22"/>'
+                f'<stop offset="{off + (1-off)*0.45:.3f}" stop-color="#000" stop-opacity="0.08"/>'
                 f'<stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>')
     tx = x - T if "left" in name else x
     ty = y - T if "top" in name else y

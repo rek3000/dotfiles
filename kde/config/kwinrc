@@ -41,6 +41,7 @@ ActiveCornerRadius=10
 DisableOutlineFullScreen=true
 DisableOutlineMaximize=true
 InactiveCornerRadius=10
+IncludeDialogs=false
 
 [Tiling][10ec068c-3746-5666-b05b-7141ea3ad3c4]
 tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
