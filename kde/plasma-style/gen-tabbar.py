@@ -9,8 +9,10 @@ import gzip, sys
 out = sys.argv[1]
 r = float(sys.argv[2]) if len(sys.argv) > 2 else 8
 c, mid = r, 6
-COLOR, ALPHA = "#eb3131", 0.22
-BORDER_ALPHA = 0  # strokes smear into blocks at the tile seams, tint only
+# opaque, pre-blended (22% red over #1b1b1d): Plasma overlaps tile edges, so any
+# transparency shows darker squares where tiles meet
+COLOR, ALPHA = "#49201f", 1.0
+BORDER_ALPHA = 0  # strokes smear at tile seams, fill only
 paint = f'fill="{COLOR}" fill-opacity="{ALPHA}"'
 line = f'stroke="{COLOR}" stroke-opacity="{BORDER_ALPHA}" stroke-width="1" fill="none"'
 h = 0.5
@@ -31,7 +33,8 @@ for prefix in ["north-active-tab", "south-active-tab", "east-active-tab", "west-
                         f"M{ox+2*c+mid-h},{oy+c+mid} A{R},{R} 0 0 1 {ox+c+mid},{oy+2*c+mid-h}"),
     }
     for name, (fd, ad) in corners.items():
-        parts.append(f'<g id="{prefix}-{name}"><path d="{fd}" {paint}/><path d="{ad}" {line}/></g>')
+        # plain shapes, no groups: Plasma drops tiles whose group holds a zero-area path
+        parts.append(f'<path id="{prefix}-{name}" d="{fd}" {paint}/>')
     edges = {
         "top": (ox+c, oy, mid, c, f"M{ox+c},{oy+h} H{ox+c+mid}"),
         "bottom": (ox+c, oy+c+mid, mid, c, f"M{ox+c},{oy+2*c+mid-h} H{ox+c+mid}"),
@@ -39,7 +42,13 @@ for prefix in ["north-active-tab", "south-active-tab", "east-active-tab", "west-
         "right": (ox+c+mid, oy+c, c, mid, f"M{ox+2*c+mid-h},{oy+c} V{oy+c+mid}"),
     }
     for name, (x, yy, w, hh, d) in edges.items():
-        parts.append(f'<g id="{prefix}-{name}"><rect x="{x}" y="{yy}" width="{w}" height="{hh}" {paint}/><path d="{d}" {line}/></g>')
+        if name == "bottom":
+            # Nothing-style red line under the active item, drawn as a solid stripe
+            # (no stroke) so it survives Plasma stretching the tile
+            parts.append(f'<g id="{prefix}-{name}"><rect x="{x}" y="{yy}" width="{w}" height="{hh}" {paint}/>'
+                         f'<rect x="{x}" y="{yy+hh-2}" width="{w}" height="2" fill="#eb3131"/></g>')
+        else:
+            parts.append(f'<rect id="{prefix}-{name}" x="{x}" y="{yy}" width="{w}" height="{hh}" {paint}/>')
     parts.append(f'<rect id="{prefix}-center" x="{ox+c}" y="{oy+c}" width="{mid}" height="{mid}" {paint}/>')
     y += 2 * c + mid + 4
 
