@@ -43,6 +43,8 @@ for prefix in ["north-active-tab", "south-active-tab", "east-active-tab", "west-
     parts.append(f'<rect id="{prefix}-center" x="{ox+c}" y="{oy+c}" width="{mid}" height="{mid}" {paint}/>')
     y += 2 * c + mid + 4
 
+for pre in ["north", "south", "east", "west"]:
+    parts.append(f'<rect id="{pre}-active-tab-hint-stretch-borders" x="0" y="0" width="0.5" height="0.5" fill="none"/>')
 svg = f'<svg xmlns="http://www.w3.org/2000/svg" width="{2*c+mid+2}" height="{y}">' + "".join(parts) + "</svg>"
 with gzip.open(out, "wt") as f:
     f.write(svg)

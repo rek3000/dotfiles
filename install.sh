@@ -47,13 +47,14 @@ link terminal/btop/themes/nothing.theme "$HOME/.config/btop/themes/nothing.theme
 link terminal/kitty                   "$HOME/.config/kitty"
 
 # KDE Plasma (copied: Plasma rewrites these)
-for f in kdeglobals kwinrc darklyrc kscreenlockerrc plasmanotifyrc kcminputrc; do
+for f in kdeglobals kwinrc darklyrc kscreenlockerrc plasmanotifyrc kcminputrc krunnerrc; do
   copy "kde/config/$f" "$HOME/.config/$f"
 done
 copy kde/color-schemes/Nothing.colors "$HOME/.local/share/color-schemes/Nothing.colors"
 copy kde/plasma-style/viewitem.svgz "$HOME/.local/share/plasma/desktoptheme/Nothing/widgets/viewitem.svgz"
 copy kde/plasma-style/dialog-background.svgz "$HOME/.local/share/plasma/desktoptheme/Nothing/dialogs/background.svgz"
 copy kde/plasma-style/tabbar.svgz "$HOME/.local/share/plasma/desktoptheme/Nothing/widgets/tabbar.svgz"
+copy kde/plasma-style/lineedit.svgz "$HOME/.local/share/plasma/desktoptheme/Nothing/widgets/lineedit.svgz"
 copy kde/icons/nothing-launcher.svg   "$HOME/.local/share/icons/hicolor/scalable/apps/nothing-launcher.svg"
 
 # Apps

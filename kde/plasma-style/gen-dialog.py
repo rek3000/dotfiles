@@ -84,6 +84,8 @@ parts += [
 for side, (w, h) in {"top": (4, S), "bottom": (4, S), "left": (S, 4), "right": (S, 4)}.items():
     parts.append(f'<rect id="shadow-hint-{side}-margin" x="200" y="{oy}" width="{w}" height="{h}" fill="none"/>')
 
+parts.append('<rect id="hint-stretch-borders" x="250" y="0" width="1" height="1" fill="none"/>')
+parts.append('<rect id="mask-hint-stretch-borders" x="250" y="4" width="1" height="1" fill="none"/>')
 svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="260" height="200"><defs>{"".join(defs)}</defs>'
        + "".join(parts) + "</svg>")
 with gzip.open(out, "wt") as f:
