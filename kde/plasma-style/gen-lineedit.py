@@ -13,8 +13,10 @@ R = c - h
 
 states = {
     #          fill,      fill_a, stroke,    stroke_a
-    "base":  ("#141416", 1.0, "#2e2e33", 1.0),
-    "hover": ("#000000", 0.0, "#4a4a50", 1.0),
+    # Borderless: Plasma stretches the corner tiles of small fields unevenly (gaps next to the
+    # corners), so the field shows no frame and sits flat inside the rounded popup.
+    "base":  ("#000000", 0.0, "#000000", 0.0),
+    "hover": ("#000000", 0.0, "#000000", 0.0),
 }
 
 parts, y = [], 0
