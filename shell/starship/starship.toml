@@ -1,6 +1,6 @@
 # Nothing-style prompt: gray and one red accent
-add_newline = true
-format = "$directory$git_branch$git_status$python$nodejs$rust$cmd_duration$line_break$character"
+add_newline = false
+format = "$directory$git_branch$git_status$python$nodejs$rust$cmd_duration$character"
 
 [directory]
 style = "bold #e6e6e6"
