@@ -16,8 +16,8 @@ Black, gray and one red accent (`#EB3131`), dot-matrix details, rounded "island"
 | Fonts | Geist 11 (UI), Iosevka Nerd Font (mono), Doto (clock) |
 | Top bar | Panel Colorizer islands, Application Dashboard with a 3x3 dot icon |
 | Highlights | flat, 8px radius to sit inside 10px windows and islands (`kde/plasma-style/gen-viewitem.py`, radius is the 2nd arg) |
-| Popups | 10px rounded, 1px border, soft shadow, floating (`kde/plasma-style/gen-dialog.py`) |
-| Active indicator | rounded red tint instead of underline (`kde/plasma-style/gen-tabbar.py`) |
+| Popups | 10px rounded, soft shadow, no border, floating (`kde/plasma-style/gen-dialog.py`) |
+| Active indicator | rounded red tint (no outline) instead of underline (`kde/plasma-style/gen-tabbar.py`) |
 | Text fields / KRunner | borderless (sits flat in the rounded popup), no focus ring, floating KRunner (`kde/plasma-style/gen-lineedit.py`) |
 | Terminal | Ghostty, Vesper theme, 90% opacity with blur |
 | Prompt | Starship (gray, red dot on error) |

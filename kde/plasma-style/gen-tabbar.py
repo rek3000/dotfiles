@@ -10,7 +10,7 @@ out = sys.argv[1]
 r = float(sys.argv[2]) if len(sys.argv) > 2 else 8
 c, mid = r, 6
 COLOR, ALPHA = "#eb3131", 0.22
-BORDER_ALPHA = 0.55
+BORDER_ALPHA = 0  # strokes smear into blocks at the tile seams, tint only
 paint = f'fill="{COLOR}" fill-opacity="{ALPHA}"'
 line = f'stroke="{COLOR}" stroke-opacity="{BORDER_ALPHA}" stroke-width="1" fill="none"'
 h = 0.5

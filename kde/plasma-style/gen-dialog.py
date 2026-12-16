@@ -48,7 +48,8 @@ def frame(prefix, ox, oy, fill, border):
     parts.append(f'<rect id="{prefix}center" x="{ox+c}" y="{oy+c}" width="{m}" height="{m}" fill="{fill}"/>')
 
 
-frame("", 0, 0, FILL, BORDER)
+# no stroke: Plasma smears thin edge strokes into lighter bands, the shadow separates the popup
+frame("", 0, 0, FILL, None)
 frame("mask-", 0, 60, "#ffffff", None)
 
 # shadow: gradients fading out from the frame edge
@@ -68,7 +69,11 @@ for name, (x, y) in cx.items():
     rid = f"sh-{name}"
     # radial fade from the rounded frame edge (at distance R from the tile's inner corner) outwards
     off = R / T
-    defs.append(f'<radialGradient id="{rid}" gradientUnits="userSpaceOnUse" cx="{x}" cy="{y}" r="{T}">'
+    # bounding-box units: Plasma renders each tile on its own, so user-space gradient
+    # coordinates end up outside the tile and the corner comes out empty
+    fx = 1 if "left" in name else 0
+    fy = 1 if "top" in name else 0
+    defs.append(f'<radialGradient id="{rid}" cx="{fx}" cy="{fy}" r="1" fx="{fx}" fy="{fy}">'
                 f'<stop offset="0" stop-color="#000" stop-opacity="0"/>'
                 f'<stop offset="{off-0.001:.3f}" stop-color="#000" stop-opacity="0"/>'
                 f'<stop offset="{off:.3f}" stop-color="#000" stop-opacity="0.22"/>'
