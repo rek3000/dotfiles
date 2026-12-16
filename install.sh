@@ -51,6 +51,7 @@ for f in kdeglobals kwinrc darklyrc kscreenlockerrc plasmanotifyrc kcminputrc; d
   copy "kde/config/$f" "$HOME/.config/$f"
 done
 copy kde/color-schemes/Nothing.colors "$HOME/.local/share/color-schemes/Nothing.colors"
+copy kde/plasma-style/viewitem.svgz "$HOME/.local/share/plasma/desktoptheme/Nothing/widgets/viewitem.svgz"
 copy kde/icons/nothing-launcher.svg   "$HOME/.local/share/icons/hicolor/scalable/apps/nothing-launcher.svg"
 
 # Apps

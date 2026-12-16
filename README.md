@@ -14,7 +14,8 @@ Black, gray and one red accent (`#EB3131`), dot-matrix details, rounded "island"
 | Window corners | `kwin-effect-rounded-corners`, 10px |
 | Icons | Colloid-Grey-Dark |
 | Fonts | Geist 11 (UI), Iosevka Nerd Font (mono), Doto (clock) |
-| Top bar | Panel Colorizer islands, AndromedaLauncher with a 3x3 dot icon |
+| Top bar | Panel Colorizer islands, Application Dashboard with a 3x3 dot icon |
+| Highlights | flat, sharp corners (`kde/plasma-style/gen-viewitem.py`, radius is the 2nd arg) |
 | Terminal | Ghostty, Vesper theme, 90% opacity with blur |
 | Prompt | Starship (gray, red dot on error) |
 | Fetch / monitor | fastfetch, btop `nothing` theme |
