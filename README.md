@@ -30,6 +30,7 @@ Black, gray and one red accent (`#EB3131`), dot-matrix details, rounded "island"
 | Discord | Sunbird (Discord Phoenix) `Nothing` theme (needs the desktop-themes plugin) |
 | Zen Browser | `apps/zen` userChrome: flat black/gray, workspace tint removed, red dash under the active tab, Geist |
 | Konsole / Kate | `Nothing` color scheme from Vesper on `#1b1b1d`, Iosevka 11, red cursor |
+| Zed | `apps/zed/nothing.json` theme: Nothing UI, Vesper syntax, red cursor, Geist UI font |
 
 ### Install on a fresh Plasma 6 system
 

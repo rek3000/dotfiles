@@ -266,6 +266,11 @@ install_apps() {
     info "Zen profile not found, skipped"
   fi
   # Konsole and Kate
+  if [[ -d "$CONF/zed" ]] || have zeditor; then
+    run mkdir -p "$CONF/zed/themes"
+    run cp "$REPO"/apps/zed/nothing.json "$CONF/zed/themes/"
+    info "Zed: pick theme 'Nothing' (theme selector), ui_font_family Geist"
+  fi
   run mkdir -p "$DATA/konsole" "$DATA/org.kde.syntax-highlighting/themes"
   run cp "$REPO"/apps/konsole/Nothing.colorscheme "$REPO"/apps/konsole/Nothing.profile "$DATA/konsole/"
   run kwriteconfig6 --file konsolerc --group "Desktop Entry" --key DefaultProfile Nothing.profile
