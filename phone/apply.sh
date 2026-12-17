@@ -24,9 +24,10 @@ fi
 for k in window_animation_scale transition_animation_scale animator_duration_scale; do
   adb shell settings put global $k 0.75
 done
-# Material You seed: Nothing red. Google apps and Lawnchair follow it.
+# Material You: monochromatic palette (pure grays, Nothing style). Lawnchair
+# themed icons and Google apps follow it.
 adb shell settings put secure theme_customization_overlay_packages \
-  "'{\"android.theme.customization.system_palette\":\"EB3131\",\"android.theme.customization.accent_color\":\"EB3131\",\"android.theme.customization.color_source\":\"preset\",\"android.theme.customization.theme_style\":\"TONAL_SPOT\",\"android.theme.customization.color_both\":\"1\",\"_applied_timestamp\":$(date +%s%3N)}'"
+  "'{\"android.theme.customization.system_palette\":\"EB3131\",\"android.theme.customization.accent_color\":\"EB3131\",\"android.theme.customization.color_source\":\"preset\",\"android.theme.customization.theme_style\":\"MONOCHROMATIC\",\"android.theme.customization.color_both\":\"1\",\"_applied_timestamp\":$(date +%s%3N)}'"
 
 adb push nothing-dots-phone-dark.png nothing-dots-phone-light.png /sdcard/Pictures/ >/dev/null
 echo "wallpapers in Pictures/; set one from the gallery (Set as wallpaper)"
