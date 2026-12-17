@@ -18,6 +18,7 @@ Black, gray and one red accent (`#EB3131`), dot-matrix details, rounded "island"
 | Highlights | flat, 8px radius to sit inside 10px windows and islands (`kde/plasma-style/gen-viewitem.py`, radius is the 2nd arg) |
 | Popups | 10px rounded, soft shadow, no border, floating (`kde/plasma-style/gen-dialog.py`) |
 | Active indicator | rounded red tint (no outline) instead of underline (`kde/plasma-style/gen-tabbar.py`) |
+| Dock | rounded 12px, 46px tall; short gray dash = running, red dash + pill = focused; compact pager without window outlines (`gen-tasks.py`, `gen-panel.py`, `gen-pager.py`) |
 | Text fields / KRunner | borderless (sits flat in the rounded popup), no focus ring, floating KRunner (`kde/plasma-style/gen-lineedit.py`) |
 | Terminal | Ghostty, Vesper theme, 90% opacity with blur |
 | Prompt | Starship (gray, red dot on error) |
@@ -56,6 +57,9 @@ python3 kde/plasma-style/gen-viewitem.py kde/assets/desktoptheme/Nothing/widgets
 python3 kde/plasma-style/gen-dialog.py   kde/assets/desktoptheme/Nothing/dialogs/background.svgz 10
 python3 kde/plasma-style/gen-tabbar.py   kde/assets/desktoptheme/Nothing/widgets/tabbar.svgz 8
 python3 kde/plasma-style/gen-lineedit.py kde/assets/desktoptheme/Nothing/widgets/lineedit.svgz 8
+python3 kde/plasma-style/gen-tasks.py    kde/assets/desktoptheme/Nothing/widgets/tasks.svgz 8
+python3 kde/plasma-style/gen-panel.py    kde/assets/desktoptheme/Nothing/widgets/panel-background.svgz 12
+python3 kde/plasma-style/gen-pager.py    kde/assets/desktoptheme/Nothing/widgets/pager.svgz 6
 ./install.sh --only assets && systemctl --user restart plasma-plasmashell
 ```
 

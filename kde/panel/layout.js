@@ -51,7 +51,7 @@ col.writeConfig("globalSettings", JSON.stringify(__COLORIZER_JSON__));
 // ── Bottom dock: pinned apps + desktop pager ───────────────────────────────
 var dock = new Panel;
 dock.location = "bottom";
-dock.height = 50;
+dock.height = 46;
 dock.floating = true;
 dock.alignment = "center";
 dock.lengthMode = "fit";
@@ -67,3 +67,4 @@ var pager = dock.addWidget("org.kde.plasma.pager");
 pager.currentConfigGroup = ["General"];
 pager.writeConfig("displayedText", "Number");
 pager.writeConfig("showWindowIcons", false);
+pager.writeConfig("showWindowOutlines", false); // mini window boxes read as stray borders
