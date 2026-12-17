@@ -2,6 +2,7 @@
 """Dot-grid wallpaper with a Phone (3)-style Glyph Matrix, dark and light.
 
 Usage: gen-dotgrid.py OUTDIR [WIDTH HEIGHT]
+A portrait size (a phone) gets 40 columns and a centred matrix.
 OUTDIR is a Plasma wallpaper package (kde/assets/wallpapers/NothingDots):
 writes contents/images/WxH.png (light) and contents/images_dark/WxH.png. Rendered at 2x
 and downsampled so the dots stay round.
@@ -12,7 +13,8 @@ from PIL import Image, ImageDraw
 out = sys.argv[1]
 W, H = (int(sys.argv[2]), int(sys.argv[3])) if len(sys.argv) > 3 else (3840, 2160)
 S = 2                      # supersample
-PITCH = W // 96            # grid spacing: 96 columns across
+PORTRAIT = H > W
+PITCH = W // (40 if PORTRAIT else 96)   # grid spacing in columns across
 DOT = max(2, PITCH // 9)   # grid dot radius
 RED = (235, 49, 49)
 
@@ -35,7 +37,7 @@ def render(bg, grid, off, on):
             d.ellipse((x - r, y - r, x + r, y + r), fill=grid)
     # matrix on the right third, pitch half the grid's, cleared ground behind it
     mp = p * 0.62
-    cx, cy = W * S * 0.70, H * S * 0.52
+    cx, cy = (W * S * 0.5, H * S * 0.40) if PORTRAIT else (W * S * 0.70, H * S * 0.52)
     R = mp * N / 2 + mp
     d.ellipse((cx - R, cy - R, cx + R, cy + R), fill=bg)
     for i in range(N):

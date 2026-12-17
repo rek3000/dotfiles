@@ -1,0 +1,4 @@
+global window_animation_scale=1.0
+global transition_animation_scale=1.0
+global animator_duration_scale=1.0
+secure theme_customization_overlay_packages={"android.theme.customization.color_both":"0","_applied_timestamp":1792454603282,"android.theme.customization.color_source":"lock_wallpaper"}
