@@ -66,5 +66,5 @@ dock.addWidget("org.kde.plasma.marginsseparator");
 var pager = dock.addWidget("org.kde.plasma.pager");
 pager.currentConfigGroup = ["General"];
 pager.writeConfig("displayedText", "Number");
-pager.writeConfig("showWindowIcons", false);
-pager.writeConfig("showWindowOutlines", false); // mini window boxes read as stray borders
+pager.writeConfig("showWindowIcons", true);   // windows show as app icons you can drag between desktops
+pager.writeConfig("showWindowOutlines", true);
