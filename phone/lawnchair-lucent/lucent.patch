@@ -16,7 +16,7 @@ index aefce0d..faddd5e 100644
              } else {
                  intArrayOf(
 diff --git a/lawnchair/src/app/lawnchair/icons/LawnchairIconProvider.kt b/lawnchair/src/app/lawnchair/icons/LawnchairIconProvider.kt
-index 3c8c023..087478d 100644
+index 3c8c023..4e38207 100644
 --- a/lawnchair/src/app/lawnchair/icons/LawnchairIconProvider.kt
 +++ b/lawnchair/src/app/lawnchair/icons/LawnchairIconProvider.kt
 @@ -17,6 +17,8 @@ import android.content.pm.ActivityInfo
@@ -28,7 +28,7 @@ index 3c8c023..087478d 100644
  import android.graphics.drawable.ColorDrawable
  import android.graphics.drawable.Drawable
  import android.os.Handler
-@@ -35,12 +37,16 @@ import com.android.launcher3.BuildConfig
+@@ -35,12 +37,19 @@ import com.android.launcher3.BuildConfig
  import com.android.launcher3.R
  import com.android.launcher3.Utilities
  import com.android.launcher3.icons.IconProvider
@@ -42,10 +42,13 @@ index 3c8c023..087478d 100644
  
 +private const val LUCENT_MONO_SIZE = 192
 +
++// bump to invalidate cached icons after changing the Lucent rendering
++private const val LUCENT_VERSION = 3
++
  class LawnchairIconProvider @JvmOverloads constructor(
      private val context: Context,
      supportsIconTheme: Boolean = false,
-@@ -161,7 +167,7 @@ class LawnchairIconProvider @JvmOverloads constructor(
+@@ -161,7 +170,7 @@ class LawnchairIconProvider @JvmOverloads constructor(
          }
          val icon = resolvedEntry?.let { iconPackProvider.getDrawable(it, iconDpi, user) }
          val td = themeData
@@ -54,7 +57,7 @@ index 3c8c023..087478d 100644
  
          // use default icon from system
          var defaultIcon =
-@@ -199,7 +205,40 @@ class LawnchairIconProvider @JvmOverloads constructor(
+@@ -199,7 +208,40 @@ class LawnchairIconProvider @JvmOverloads constructor(
                  }
              }
          }
@@ -92,16 +95,25 @@ index 3c8c023..087478d 100644
 +        val mono = adaptive.monochrome?.mutate()
 +            ?: MonochromeIconFactory(LUCENT_MONO_SIZE).generateForeground(adaptive)
 +        mono.colorFilter = filter
-+        return CustomAdaptiveIconDrawable(LucentTile.TileDrawable(colors[0]), mono)
++        return LucentTile.LucentAdaptiveIcon(colors[0], mono)
      }
  
      override fun isThemeEnabled(): Boolean {
+@@ -231,7 +273,7 @@ class LawnchairIconProvider @JvmOverloads constructor(
+     }
+ 
+     override fun getSystemIconState(): String {
+-        return super.getSystemIconState() + ",pack:${iconPackPref.get()}/${themedIconPackPref.get()},ver:$iconPackVersion"
++        return super.getSystemIconState() + ",pack:${iconPackPref.get()}/${themedIconPackPref.get()},ver:$iconPackVersion,lucent:$LUCENT_VERSION"
+     }
+ 
+     override fun registerIconChangeListener(
 diff --git a/platform_frameworks_libs_systemui/iconloaderlib/src/com/android/launcher3/icons/LucentTile.java b/platform_frameworks_libs_systemui/iconloaderlib/src/com/android/launcher3/icons/LucentTile.java
 new file mode 100644
-index 0000000..59c1a37
+index 0000000..43510f5
 --- /dev/null
 +++ b/platform_frameworks_libs_systemui/iconloaderlib/src/com/android/launcher3/icons/LucentTile.java
-@@ -0,0 +1,95 @@
+@@ -0,0 +1,122 @@
 +package com.android.launcher3.icons;
 +
 +import android.graphics.Canvas;
@@ -196,7 +208,48 @@ index 0000000..59c1a37
 +            return PixelFormat.TRANSLUCENT;
 +        }
 +    }
++
++    /**
++     * Adaptive icon that keeps the tile translucent. Stock adaptive icons composite their layers
++     * over opaque black, which turned the Lucent tile into a dark solid square.
++     */
++    public static class LucentAdaptiveIcon extends CustomAdaptiveIconDrawable {
++        private final int mFill;
++        private final Paint mScratch = new Paint();
++
++        public LucentAdaptiveIcon(int fill, @NonNull Drawable glyph) {
++            super(new ColorDrawable(0), glyph);
++            mFill = fill;
++        }
++
++        @Override
++        public void draw(@NonNull Canvas canvas) {
++            Path mask = getIconMask();
++            LucentTile.draw(canvas, mask, mFill, mScratch);
++            Drawable fg = getForeground();
++            if (fg != null) {
++                int save = canvas.save();
++                canvas.clipPath(mask);
++                fg.draw(canvas);
++                canvas.restoreToCount(save);
++            }
++        }
++    }
 +}
+diff --git a/platform_frameworks_libs_systemui/iconloaderlib/src/com/android/launcher3/icons/ShadowGenerator.java b/platform_frameworks_libs_systemui/iconloaderlib/src/com/android/launcher3/icons/ShadowGenerator.java
+index 8d6fbe1..e9f8470 100644
+--- a/platform_frameworks_libs_systemui/iconloaderlib/src/com/android/launcher3/icons/ShadowGenerator.java
++++ b/platform_frameworks_libs_systemui/iconloaderlib/src/com/android/launcher3/icons/ShadowGenerator.java
+@@ -101,6 +101,9 @@ public class ShadowGenerator {
+ 
+     public synchronized void recreateIcon(Bitmap icon, BlurMaskFilter blurMaskFilter,
+                                           int ambientAlpha, int keyAlpha, Canvas out) {
++        // Nothing Lucent: `out` usually already holds `icon`; clear it first so translucent
++        // icons are not composited twice (that made generated Lucent tiles darker).
++        out.drawColor(0, android.graphics.PorterDuff.Mode.CLEAR);
+         if (ENABLE_SHADOWS) {
+             int[] offset = new int[2];
+             mBlurPaint.setMaskFilter(blurMaskFilter);
 diff --git a/platform_frameworks_libs_systemui/iconloaderlib/src/com/android/launcher3/icons/ThemedIconDrawable.java b/platform_frameworks_libs_systemui/iconloaderlib/src/com/android/launcher3/icons/ThemedIconDrawable.java
 index 10e959e..a291fed 100644
 --- a/platform_frameworks_libs_systemui/iconloaderlib/src/com/android/launcher3/icons/ThemedIconDrawable.java

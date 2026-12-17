@@ -12,6 +12,8 @@ including apps installed later. No icon pack rebuilds needed.
 | `ThemedIconDrawable.java` | Lawnicons-themed icons use `LucentTile` instead of a flat fill. |
 | `LawnchairIconProvider.kt` | `lucent()`: apps without a Lawnicons glyph get one at runtime. It uses the app's own monochrome layer if present, otherwise one generated from the icon. Legacy (non-adaptive) icons are wrapped first. |
 | `MonochromeIconFactory.java` | Replaces AOSP's grayscale copy with mark extraction: background colour from an edge ring, plate detection, logo-or-knockout, then re-centred to 50% of the tile. This is the Java port of `render.py`'s `raster_mask`. |
+| `LucentTile.LucentAdaptiveIcon` | Generated icons draw the tile directly. Stock adaptive icons flatten their layers over opaque black, which made generated tiles darker than the rest. |
+| `ShadowGenerator.java` | Clear before redrawing so translucent icons are not composited twice. |
 | `LauncherIcons.java` | Always generate a mono glyph (drops the `forceMonochromeAppIcons` flag gate). |
 
 ## Build and install
