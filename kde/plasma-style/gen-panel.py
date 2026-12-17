@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 """Generate Plasma widgets/panel-background.svgz: rounded floating dock.
 
+Also write the same file to solid/widgets/: Plasma swaps to the solid
+variant when an adaptive panel touches a window, and without it falls
+back to Breeze (4px corners).
+
 Usage: gen-panel.py OUT.svgz [radius_px]
 Opaque #1b1b1d body, soft shadow, blur mask. Used by the bottom dock
 (the top bar hides its native background through Panel Colorizer).
