@@ -248,6 +248,28 @@ install_apps() {
   else
     info "Sunbird not found, skipped"
   fi
+  # Zen: the profile the installed build opens (installs.ini), else profiles.ini
+  local zen="$CONF/zen" zp
+  zp="$(awk -F= '/^Default=/{print $2; exit}' "$zen/installs.ini" 2>/dev/null)"
+  [[ -z "$zp" ]] && zp="$(awk -F= '/^Path=/{p=$2} /^Default=1/{print p; exit}' "$zen/profiles.ini" 2>/dev/null)"
+  if [[ -n "$zp" && -d "$zen/$zp" ]]; then
+    run mkdir -p "$zen/$zp/chrome"
+    run cp "$REPO"/apps/zen/chrome/userChrome.css "$REPO"/apps/zen/chrome/userContent.css "$zen/$zp/chrome/"
+    run cp "$REPO"/apps/zen/user.js "$zen/$zp/user.js"
+    info "Zen: restart the browser to load userChrome.css"
+  else
+    info "Zen profile not found, skipped"
+  fi
+  # Konsole and Kate
+  run mkdir -p "$DATA/konsole" "$DATA/org.kde.syntax-highlighting/themes"
+  run cp "$REPO"/apps/konsole/Nothing.colorscheme "$REPO"/apps/konsole/Nothing.profile "$DATA/konsole/"
+  run kwriteconfig6 --file konsolerc --group "Desktop Entry" --key DefaultProfile Nothing.profile
+  run cp "$REPO"/apps/kate/Nothing.theme "$DATA/org.kde.syntax-highlighting/themes/"
+  local f
+  for f in katerc kwriterc; do
+    run kwriteconfig6 --file $f --group "KTextEditor Renderer" --key "Color Theme" Nothing
+    run kwriteconfig6 --file $f --group "KTextEditor Renderer" --key "Text Font" "Iosevka Nerd Font,11,-1,5,400,0,0,0,0,0,0,0,0,0,0,1"
+  done
 }
 
 want packages && install_packages

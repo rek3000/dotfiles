@@ -1,0 +1,3 @@
+@-moz-document url("about:newtab"), url("about:home"), url("about:blank") {
+  body { background-color: #1b1b1d !important; }
+}
