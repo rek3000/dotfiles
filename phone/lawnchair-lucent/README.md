@@ -35,5 +35,8 @@ The build installs as `app.lawnchair.nightly` (debug signed), next to stock Lawn
 2. Open **General › Icon style**. Set **Icon pack** to *System icons* and **Themed icon source** to *Lawnicons*. Set **Themed icons** to *Home screen and app drawer*.
 3. In **General**, turn off **Transparent themed icons** and **Show shadow behind icons**.
 4. Make it the default home app: `adb shell cmd role add-role-holder android.app.role.HOME app.lawnchair.nightly`
+5. The backup does not carry custom font files or permissions. Redo these by hand:
+   - **Font**: open **General › Font › Headings** (and **Headings (medium)**), choose **Add fonts**, then pick `Download/Doto.ttf`.
+   - **At a Glance**: run `adb shell cmd notification allow_listener app.lawnchair.nightly/com.android.launcher3.notification.NotificationListener`. Then tap **Tap to set up** on the home screen and choose **Create**.
 
 To fix a bad generated glyph, long-press the app, choose **Edit**, and pick any icon. The picked icon gets the Lucent treatment too.
