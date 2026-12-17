@@ -1,0 +1,8 @@
+{
+  "com.deliverynow": {"mode": "knockout"},
+  "xyz.openmarket.app": {"mode": "knockout"},
+  "com.peersyst.nearmobilewallet": {"mode": "white"},
+  "com.rd.smart": {"svg": "smart_life"},
+  "com.etax.icanhan": {"svg": "taxfix"},
+  "io.github.teamclouday.AndroidMic": {"svg": "microphone"}
+}

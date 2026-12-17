@@ -1,8 +1,10 @@
+# backups
+*.bak
 # build artifacts
 *.o
 *.orig
+phone/iconpack/*.apk
+__pycache__/
 *.rej
-wm/xorg/dwm/dwm
 wm/xorg/dwmblocks/dwmblocks
-# backups
-*.bak
+wm/xorg/dwm/dwm
