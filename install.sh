@@ -146,6 +146,10 @@ apply_kde() {
   kset kwinrc Plugins blurEnabled true
   kset kwinrc Effect-blur BlurStrength 9
   kset kwinrc Effect-blur NoiseStrength 0
+  # motion: a bit faster than stock, quick dock slide
+  kset kdeglobals KDE AnimationDurationFactor 0.65
+  kset kwinrc Effect-slidingpopups SlideInTime 180
+  kset kwinrc Effect-slidingpopups SlideOutTime 140
   kset kwinrc Plugins kwin4_effect_shapecornersEnabled true
   kset kwinrc Round-Corners ActiveCornerRadius 10
   kset kwinrc Round-Corners InactiveCornerRadius 10
