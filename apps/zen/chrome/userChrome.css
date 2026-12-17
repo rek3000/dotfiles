@@ -59,7 +59,7 @@
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.35) !important;
 }
 
-/* Tabs: flat gray pills, red dash on the active one */
+/* Tabs: flat gray pills, a short red dash under the active one (like the dock) */
 .tabbrowser-tab .tab-background {
   border-radius: 8px !important;
   box-shadow: none !important;
@@ -75,10 +75,11 @@
 .tabbrowser-tab[selected] .tab-background::after {
   content: "";
   position: absolute;
-  left: 0;
-  top: 30%;
-  bottom: 30%;
-  width: 2px;
+  left: 50%;
+  bottom: 1px;
+  width: 18px;
+  height: 2px;
+  margin-left: -9px;
   border-radius: 2px;
   background: var(--nothing-accent);
 }

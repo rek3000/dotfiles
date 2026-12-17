@@ -96,6 +96,7 @@ install_assets() {
   put kde/assets/aurorae/Nothing         "$DATA/aurorae/themes"
   put kde/assets/color-schemes/Nothing.colors "$DATA/color-schemes"
   put kde/assets/wallpapers/Nothing1     "$DATA/wallpapers"
+  put kde/assets/wallpapers/NothingDots  "$DATA/wallpapers"
   put kde/assets/plasmoids/luisbocanegra.panel.colorizer "$DATA/plasma/plasmoids"
   put kde/assets/fonts/Doto.ttf          "$DATA/fonts"
   put kde/assets/icons/nothing-launcher.svg "$DATA/icons/hicolor/scalable/apps"

@@ -1,0 +1,9 @@
+{
+    "KPlugin": {
+        "Authors": [ { "Name": "rek" } ],
+        "Id": "NothingDots",
+        "License": "CC0-1.0",
+        "Name": "Nothing Dots",
+        "Version": "1.0"
+    }
+}
