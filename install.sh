@@ -237,8 +237,14 @@ install_apps() {
     info "spicetify with Sleek theme not found, skipped"
   fi
   if [[ -d "$DATA/discord-phoenix/sunbird" ]]; then
-    put apps/sunbird/nothing.theme.css "$DATA/discord-phoenix/sunbird/themes"
-    info "enable 'Nothing' in Sunbird settings"
+    local sb="$DATA/discord-phoenix/sunbird"
+    put apps/sunbird/nothing.theme.css "$sb/themes"
+    # select it only when no theme is chosen yet; it shows once the
+    # desktop-themes plugin is installed (Settings > Sunbird > Plugin Catalog)
+    if [[ ! -f "$sb/themes.json" ]] && ! ((DRY)); then
+      printf '{\n  "active": "nothing.theme.css"\n}\n' >"$sb/themes.json"
+    fi
+    info "Sunbird: install the desktop-themes plugin from the Plugin Catalog to show the theme"
   else
     info "Sunbird not found, skipped"
   fi
