@@ -1,25 +1,22 @@
 #!/usr/bin/env bash
-# Build Lawnchair with the Nothing Lucent patch and install it next to stock Lawnchair
-# (package app.lawnchair.nightly, signed with the local debug key).
+# Build Lawnchair Lucent from the fork (rek3000/lawnchair, branch lucent) and optionally
+# install it as app.lawnchair.nightly, signed with the local debug key.
 #
 #   ./build.sh [--install]
 #
-# Needs: JDK 21, Android SDK (build-tools 36.1.0, platform android-36.1), gh or curl, adb.
+# Needs: OpenJDK 17, Android SDK (build-tools 36.1.0, platform android-36.1), git, adb.
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
-TAG="${LAWNCHAIR_TAG:-v15.0.0-beta3.0}"
-SRC="${XDG_CACHE_HOME:-$HOME/.cache}/nothing-lucent/lawnchair-$TAG"
+REPO="${LUCENT_REPO:-https://github.com/rek3000/lawnchair.git}"
+BRANCH="${LUCENT_BRANCH:-lucent}"
+SRC="${XDG_CACHE_HOME:-$HOME/.cache}/nothing-lucent/lawnchair"
 SDK="${ANDROID_HOME:-$HOME/Android/Sdk}"
 
-if [[ ! -d "$SRC" ]]; then
-  mkdir -p "$SRC"
-  curl -sL "https://codeload.github.com/LawnchairLauncher/lawnchair/tar.gz/refs/tags/$TAG" |
-    tar xz --strip-components=1 -C "$SRC"
-  # submodule is not part of the tarball: fetch the commit pinned by this tag
-  sha=$(gh api "repos/LawnchairLauncher/lawnchair/contents/platform_frameworks_libs_systemui?ref=$TAG" -q .sha)
-  curl -sL "https://codeload.github.com/LawnchairLauncher/platform_frameworks_libs_systemui/tar.gz/$sha" |
-    tar xz --strip-components=1 -C "$SRC/platform_frameworks_libs_systemui"
-  (cd "$SRC" && patch -p1 < "$HERE/lucent.patch")
+if [[ ! -d "$SRC/.git" ]]; then
+  git clone --depth 1 --branch "$BRANCH" --recurse-submodules --shallow-submodules "$REPO" "$SRC"
+else
+  git -C "$SRC" pull --ff-only
+  git -C "$SRC" submodule update --init --depth 1
 fi
 
 yes | "$SDK/cmdline-tools/latest/bin/sdkmanager" "build-tools;36.1.0" "platforms;android-36.1" >/dev/null

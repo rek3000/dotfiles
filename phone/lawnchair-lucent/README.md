@@ -3,7 +3,12 @@
 A patched Lawnchair 15 build that themes **every** app with the Nothing "Lucent" look,
 including apps installed later. No icon pack rebuilds needed.
 
-## What the patch changes
+Source lives in a fork, branch `lucent`, based on tag `v15.0.0-beta3.0`:
+
+- [rek3000/lawnchair](https://github.com/rek3000/lawnchair/tree/lucent): launcher changes. Its submodule points at the fork below.
+- [rek3000/platform_frameworks_libs_systemui](https://github.com/rek3000/platform_frameworks_libs_systemui/tree/lucent): `LucentTile`, themed icon drawing, shadow fix.
+
+## What the fork changes
 
 | File | Change |
 |------|--------|
@@ -22,9 +27,9 @@ including apps installed later. No icon pack rebuilds needed.
 ./build.sh --install
 ```
 
-This downloads the `v15.0.0-beta3.0` source and the pinned `platform_frameworks_libs_systemui` submodule, applies `lucent.patch`, then builds `lawnWithQuickstepNightlyRelease`.
+This clones the fork with its submodule into `~/.cache/nothing-lucent/lawnchair` (or pulls it if already there), then builds `lawnWithQuickstepNightlyRelease`.
 
-The build installs as `app.lawnchair.nightly` (debug signed), next to stock Lawnchair. Build requirements:
+The build installs as `app.lawnchair.nightly` (debug signed), as its own package. Build requirements:
 
 - OpenJDK 17. GraalVM's `jlink` breaks AGP.
 - The script forces IPv4 for the JVM.
