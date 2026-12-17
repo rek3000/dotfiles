@@ -20,11 +20,16 @@ Black, gray and one red accent (`#EB3131`), dot-matrix details, rounded "island"
 | Active indicator | rounded red tint (no outline) instead of underline (`kde/plasma-style/gen-tabbar.py`) |
 | Dock | rounded 12px, 46px tall; short gray dash = running, red dash + pill = focused; pager shows windows as draggable icons, red dash on the current desktop (`gen-tasks.py`, `gen-panel.py`, `gen-pager.py`) |
 | Text fields / KRunner | borderless (sits flat in the rounded popup), no focus ring, floating KRunner (`kde/plasma-style/gen-lineedit.py`) |
+| Progress bars / OSD | dot-matrix LEDs: red dots filled, gray dots empty (`kde/plasma-style/gen-barmeter.py`) |
+| Wallpaper (optional) | `NothingDots`: dot grid with a Phone (3)-style 25x25 Glyph Matrix, light and dark (`kde/wallpaper-gen/gen-dotgrid.py`) |
+| Motion | animation speed 0.65, dock slides in 180 ms |
 | Terminal | Ghostty, Vesper theme, 90% opacity with blur |
 | Prompt | Starship (gray, red dot on error) |
 | Fetch / monitor | fastfetch, btop `nothing` theme |
 | Spotify | Spicetify Sleek, `Nothing` color scheme |
-| Discord | Sunbird (Discord Phoenix) `Nothing` theme |
+| Discord | Sunbird (Discord Phoenix) `Nothing` theme (needs the desktop-themes plugin) |
+| Zen Browser | `apps/zen` userChrome: flat black/gray, workspace tint removed, red dash under the active tab, Geist |
+| Konsole / Kate | `Nothing` color scheme from Vesper on `#1b1b1d`, Iosevka 11, red cursor |
 
 ### Install on a fresh Plasma 6 system
 
